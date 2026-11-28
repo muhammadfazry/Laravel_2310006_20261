@@ -56,3 +56,31 @@ If you discover a security vulnerability within Laravel, please send an e-mail t
 ## License
 
 The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+
+## EthioDeploy
+
+Deploy this project with the repository's Dockerfile. Configure these environment variables in the EthioDeploy project settings; do not commit production credentials or a production `.env` file:
+
+```env
+APP_ENV=production
+APP_DEBUG=false
+APP_KEY=<generate with php artisan key:generate --show>
+APP_URL=https://<your-project-domain>
+LOG_LEVEL=warning
+
+DB_CONNECTION=mysql
+DB_HOST=cmwz58myl08qo01mloufig3nl-addon-mysql
+DB_PORT=3306
+DB_DATABASE=ethiodeploy
+DB_USERNAME=ethiodeploy
+DB_PASSWORD=<set the rotated password as a secret>
+
+SESSION_DRIVER=database
+CACHE_STORE=database
+QUEUE_CONNECTION=database
+FILESYSTEM_DISK=public
+```
+
+The container applies database migrations at startup and listens on EthioDeploy's `PORT`. A failed migration or storage-link setup will now fail startup and appear in deployment logs. The MySQL hostname must be the internal hostname shown in EthioDeploy, not `127.0.0.1`; use the database settings there rather than the dashboard SQL editor to test application connectivity. The API routes are under `/api` (for example, `/api/login`), and `/up` is Laravel's health endpoint.
+
+Profile photos are stored on the container's local public disk. Configure persistent storage or an object-storage disk if uploaded photos must survive container replacement or redeployment.
