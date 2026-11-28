@@ -59,13 +59,13 @@ The Laravel framework is open-sourced software licensed under the [MIT license](
 
 ## EthioDeploy
 
-Deploy this project with the repository's Dockerfile. Configure these environment variables in the EthioDeploy project settings; do not commit production credentials or a production `.env` file:
+Deploy this project with the repository's Dockerfile. Configure these environment variables in the EthioDeploy project settings; do not commit production credentials or a production `.env` file. Replace every value in angle brackets with the real value before saving; do not copy the brackets:
 
 ```env
 APP_ENV=production
 APP_DEBUG=false
 APP_KEY=<generate with php artisan key:generate --show>
-APP_URL=https://<your-project-domain>
+APP_URL=https://<domain-from-your-EthioDeploy-dashboard>
 LOG_LEVEL=warning
 
 DB_CONNECTION=mysql

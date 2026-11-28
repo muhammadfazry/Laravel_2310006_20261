@@ -30,4 +30,4 @@ RUN composer install --no-dev --optimize-autoloader --no-interaction
 RUN mkdir -p storage/framework/sessions storage/framework/views storage/framework/cache bootstrap/cache \
     && chmod -R 775 storage bootstrap/cache
 
-CMD ["sh", "-c", "php artisan migrate --force && php artisan storage:link --force && php artisan config:cache && exec php artisan serve --host=0.0.0.0 --port=\"${PORT:-3000}\""]
+CMD ["sh", "-c", "php artisan storage:link --force && php artisan config:cache && exec php artisan serve --host=0.0.0.0 --port=\"${PORT:-3000}\""]
